@@ -66,3 +66,5 @@ GenieData/
 .worktrees/
 
 dashboard/bun.lock
+docs/plans/
+.claude
