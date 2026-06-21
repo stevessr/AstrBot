@@ -171,6 +171,18 @@
               </v-icon>
               {{ tm('mcpServers.status.noTools') }}
             </template>
+            <div v-if="server.oauth2_enabled" class="d-flex align-center mb-2">
+              <v-icon size="small" :color="server.oauth2_authorized ? 'success' : 'warning'" class="me-2">
+                mdi-shield-key-outline
+              </v-icon>
+              <span class="text-caption text-medium-emphasis">
+                {{ server.oauth2_grant_type === 'client_credentials'
+                  ? tm('mcpServers.status.oauthClientCredentials')
+                  : (server.oauth2_authorized
+                    ? tm('mcpServers.status.oauthAuthorized')
+                    : tm('mcpServers.status.oauthLoginRequired')) }}
+              </span>
+            </div>
           </div>
 
           <template v-if="!batchSelectionEnabled" #actions>
@@ -439,7 +451,7 @@ export default {
           return `${server.command} ${(server.args || []).join(' ')}`;
         }
         const configKeys = Object.keys(server).filter(key =>
-          !['name', 'active', 'connected', 'tools', 'errlogs'].includes(key)
+          !['name', 'active', 'connected', 'tools', 'errlogs', 'oauth2_enabled', 'oauth2_authorized', 'oauth2_grant_type'].includes(key)
         );
         if (configKeys.length > 0) {
           return this.tm('mcpServers.status.configSummary', { keys: configKeys.join(', ') });
@@ -466,7 +478,7 @@ export default {
   mounted() {
     this.getServers();
     this.refreshInterval = setInterval(() => {
-      // 轮询时间延长到30秒，减少服务器压力，同时保持数据相对新鲜
+      // 轮询时间延长到 30 秒，减少服务器压力，同时保持数据相对新鲜
       this.getServers();
     }, 30000);
   },
