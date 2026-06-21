@@ -844,6 +844,10 @@ class AstrBotImporter:
                 if is_known_kb or has_kb_markers:
                     shutil.rmtree(entry)
 
+    async def import_main_database(self, data: dict[str, list[dict]]) -> dict[str, int]:
+        """导入主数据库数据。"""
+        return await self._import_main_database(data)
+
     async def _import_main_database(
         self,
         data: dict[str, list[dict]],
