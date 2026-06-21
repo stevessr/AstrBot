@@ -727,6 +727,10 @@ const getStageText = (stage: string) => {
       return t('documents.stages.importing')
     case 'chunking':
       return t('documents.stages.chunking')
+    case 'batching':
+      return '提交批处理...'
+    case 'batch_waiting':
+      return '等待批处理完成...'
     case 'embedding':
       return t('documents.stages.embedding')
     default:

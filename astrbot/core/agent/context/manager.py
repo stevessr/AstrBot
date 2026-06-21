@@ -50,3 +50,18 @@ class ContextManager:
             return messages
         self.revision += 1
         return result
+
+    async def manual_compress(
+        self,
+        messages: list[Message],
+        trusted_token_usage: int = 0,
+    ) -> list[Message]:
+        """Manually trigger compression without checking thresholds."""
+        if not messages or self.compressor is None:
+            return messages
+
+        result = await self.compressor(list(messages))
+        if result == messages:
+            return messages
+        self.revision += 1
+        return result
