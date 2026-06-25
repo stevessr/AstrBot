@@ -634,7 +634,7 @@ class MCPClient:
         if "url" in cfg:
             configured_transport = cfg.get("transport") or cfg.get("type")
             transport_type = configured_transport or "streamable_http"
-            auth = await create_mcp_http_auth(cfg)
+            auth = await create_mcp_http_auth(cfg, server_name=name)
 
             if not has_mcp_oauth_config(cfg):
                 success, error_msg = await _quick_test_mcp_connection(
