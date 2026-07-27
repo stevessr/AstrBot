@@ -219,8 +219,7 @@ def test_append_system_reminders_includes_weekday(mock_event):
         )
 
     assert [part.text for part in req.extra_user_content_parts] == [
-        "<系统提示>时间: "
-        "2026-06-08 12:34 (UTC), 星期: Monday</系统提示>"
+        "<系统提示>时间: 2026-06-08 12:34 (UTC) 周一</系统提示>"
     ]
 
 
@@ -3648,7 +3647,7 @@ async def test_feature_composition_preserves_tool_scope_and_instruction_order(
     kb_name = knowledge_base_build.KnowledgeBaseQueryTool().name
     assert (kb_name in names) == agentic_kb
     assert retrieve.await_count == int(not agentic_kb)
-    assert "ID: user123" in req.extra_user_content_parts[0].text
+    assert "用户: TestUser(user123)" in req.extra_user_content_parts[0].text
     if not agentic_kb:
         assert "Knowledge marker" in req.extra_user_content_parts[1].text
     assert req.contexts[0] == {"role": "assistant", "content": "Opening"}
