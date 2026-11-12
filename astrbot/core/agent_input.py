@@ -107,9 +107,7 @@ def append_system_reminders(
         system_parts.append(f"时间: {current_time} 周{WEEKDAY_NAMES[now.weekday()]}")
 
     if system_parts:
-        system_content = (
-            "<系统提示>" + " | ".join(system_parts) + "</系统提示>"
-        )
+        system_content = "<系统提示>" + " | ".join(system_parts) + "</系统提示>"
         req.extra_user_content_parts.append(TextPart(text=system_content))
 
 
